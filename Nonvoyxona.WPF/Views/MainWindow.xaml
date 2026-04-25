@@ -1,0 +1,195 @@
+<Window x:Class="Nonvoyxona.WPF.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Nonvoyxona.WPF.ViewModels"
+        xmlns:views="clr-namespace:Nonvoyxona.WPF.Views"
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
+        Title="Nonvoyxona CRM"
+        Height="768" Width="1280"
+        MinHeight="600" MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgPrimaryBrush}">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ProductionViewModel}">
+            <views:ProductionView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SkladViewModel}">
+            <views:SkladView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SalesViewModel}">
+            <views:SalesView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:KassaViewModel}">
+            <views:KassaView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DebtorsViewModel}">
+            <views:DebtorsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReportsViewModel}">
+            <views:ReportsView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- TOP BAR -->
+        <Border Grid.Row="0"
+                Background="{StaticResource TopbarBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,0,1">
+            <Grid Margin="16,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Logo -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,20,0">
+                    <Border Width="32" Height="32" CornerRadius="8"
+                            Background="{StaticResource AccentBrush}"
+                            Margin="0,0,10,0">
+                        <TextBlock Text="N" Foreground="White" FontSize="16" FontWeight="Bold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Nonvoyxona CRM" FontSize="14" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text1Brush}"/>
+                        <TextBlock Text="Boshqaruv tizimi" FontSize="11"
+                                   Foreground="{StaticResource Text3Brush}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Page title -->
+                <TextBlock Grid.Column="1" VerticalAlignment="Center"
+                           Text="{Binding CurrentView.Title}"
+                           FontSize="14" Foreground="{StaticResource Text2Brush}"/>
+
+                <!-- Right: date -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="{StaticResource AccentLightBrush}"
+                            CornerRadius="5" Padding="8,4">
+                        <TextBlock FontSize="12" Foreground="{StaticResource AccentBrush}"
+                                   Text="{Binding Source={x:Static system:DateTime.Now}, StringFormat='dd.MM.yyyy'}"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- MAIN CONTENT -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- SIDEBAR -->
+            <Border Grid.Column="0"
+                    Background="{StaticResource SidebarBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,0,1,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,8,0,8">
+
+                        <!-- Asosiy -->
+                        <TextBlock Text="ASOSIY" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text3Brush}"
+                                   Margin="16,8,16,4"/>
+
+                        <Button Style="{StaticResource NavItemStyle}"
+                                Command="{Binding NavigateToCommand}"
+                                CommandParameter="Dashboard">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📊" FontSize="14"/>
+                                <TextBlock Text="Dashboard" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Ishlab chiqarish -->
+                        <TextBlock Text="ISHLAB CHIQARISH" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text3Brush}"
+                                   Margin="16,12,16,4"/>
+
+                        <Button Style="{StaticResource NavItemStyle}"
+                                Command="{Binding NavigateToCommand}"
+                                CommandParameter="Sklad">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🏭" FontSize="14"/>
+                                <TextBlock Text="Xomashyo ombori" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource NavItemStyle}"
+                                Command="{Binding NavigateToCommand}"
+                                CommandParameter="Production">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🔥" FontSize="14"/>
+                                <TextBlock Text="Ishlab chiqarish" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Savdo -->
+                        <TextBlock Text="SAVDO" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text3Brush}"
+                                   Margin="16,12,16,4"/>
+
+                        <Button Style="{StaticResource NavItemStyle}"
+                                Command="{Binding NavigateToCommand}"
+                                CommandParameter="Sales">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🛒" FontSize="14"/>
+                                <TextBlock Text="Savdo" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource NavItemStyle}"
+                                Command="{Binding NavigateToCommand}"
+                                CommandParameter="Debtors">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📌" FontSize="14"/>
+                                <TextBlock Text="Qarzdorlar" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Moliya -->
+                        <TextBlock Text="MOLIYA" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text3Brush}"
+                                   Margin="16,12,16,4"/>
+
+                        <Button Style="{StaticResource NavItemStyle}"
+                                Command="{Binding NavigateToCommand}"
+                                CommandParameter="Kassa">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="💰" FontSize="14"/>
+                                <TextBlock Text="Kassa" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource NavItemStyle}"
+                                Command="{Binding NavigateToCommand}"
+                                CommandParameter="Reports">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📈" FontSize="14"/>
+                                <TextBlock Text="Hisobotlar" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- PAGE CONTENT -->
+            <ContentControl Grid.Column="1"
+                            Content="{Binding CurrentView}"
+                            Margin="0"/>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,239 @@
+<UserControl x:Class="Nonvoyxona.WPF.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Nonvoyxona.WPF.ViewModels"
+             xmlns:local="clr-namespace:Nonvoyxona.WPF.Views"
+             Background="{StaticResource BgPrimaryBrush}">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+
+            <!-- Page header -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Bugungi holat" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding TodayDate}" FontSize="12"
+                               Foreground="{StaticResource Text2Brush}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding RefreshCommand}" Content="↻ Yangilash"
+                        VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- 4 metric cards -->
+            <UniformGrid Columns="4" Margin="0,0,0,12">
+                <!-- Tushum -->
+                <Border Style="{StaticResource MetricCardStyle}" Margin="0,0,6,0">
+                    <StackPanel>
+                        <TextBlock Text="Bugungi tushum" FontSize="11"
+                                   Foreground="{StaticResource Text2Brush}" Margin="0,0,0,4"/>
+                        <TextBlock FontSize="22" FontWeight="SemiBold">
+                            <Run Text="{Binding TodayRevenue, StringFormat='{}{0:N0}'}"/>
+                            <Run Text=" so'm" FontSize="13" Foreground="{StaticResource Text3Brush}"/>
+                        </TextBlock>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <Border CornerRadius="4" Padding="5,2"
+                                    Background="{StaticResource GreenLightBrush}">
+                                <TextBlock FontSize="11" Foreground="{StaticResource GreenBrush}"
+                                           Text="{Binding RevenueDelta, StringFormat='▲ {0:N1}%'}"/>
+                            </Border>
+                            <TextBlock Text=" kechagidan" FontSize="11"
+                                       Foreground="{StaticResource Text3Brush}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Ishlab chiqarildi -->
+                <Border Style="{StaticResource MetricCardStyle}" Margin="3,0">
+                    <StackPanel>
+                        <TextBlock Text="Ishlab chiqarildi" FontSize="11"
+                                   Foreground="{StaticResource Text2Brush}" Margin="0,0,0,4"/>
+                        <TextBlock FontSize="22" FontWeight="SemiBold">
+                            <Run Text="{Binding TodayProduced, StringFormat='{}{0:N0}'}"/>
+                            <Run Text=" ta" FontSize="13" Foreground="{StaticResource Text3Brush}"/>
+                        </TextBlock>
+                        <TextBlock FontSize="11" Foreground="{StaticResource Text3Brush}" Margin="0,4,0,0">
+                            <Run Text="Kecha: "/>
+                            <Run Text="{Binding YesterdayProduced, StringFormat='{}{0:N0}'}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- Sotildi -->
+                <Border Style="{StaticResource MetricCardStyle}" Margin="3,0">
+                    <StackPanel>
+                        <TextBlock Text="Sotildi" FontSize="11"
+                                   Foreground="{StaticResource Text2Brush}" Margin="0,0,0,4"/>
+                        <TextBlock FontSize="22" FontWeight="SemiBold">
+                            <Run Text="{Binding TodaySold, StringFormat='{}{0:N0}'}"/>
+                            <Run Text=" ta" FontSize="13" Foreground="{StaticResource Text3Brush}"/>
+                        </TextBlock>
+                        <TextBlock Text="Bugungi savdo" FontSize="11"
+                                   Foreground="{StaticResource Text3Brush}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Ombor qoldig'i -->
+                <Border Style="{StaticResource MetricCardStyle}" Margin="6,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Ombor qoldig'i" FontSize="11"
+                                   Foreground="{StaticResource Text2Brush}" Margin="0,0,0,4"/>
+                        <TextBlock FontSize="22" FontWeight="SemiBold">
+                            <Run Text="{Binding StockCount, StringFormat='{}{0:N0}'}"/>
+                            <Run Text=" ta" FontSize="13" Foreground="{StaticResource Text3Brush}"/>
+                        </TextBlock>
+                        <TextBlock Text="Tayyor mahsulot" FontSize="11"
+                                   Foreground="{StaticResource Text3Brush}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Row 2: Kassa + Qarzdorlar -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Kassa qoldiqlari -->
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="💰 Kassa qoldiqlari" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text3Brush}" Margin="0,0,0,12"/>
+
+                        <!-- Naqd -->
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="28" Height="28" CornerRadius="6"
+                                    Background="{StaticResource AccentLightBrush}">
+                                <TextBlock Text="💵" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Grid.Column="1" Text="Naqd pul" VerticalAlignment="Center" Margin="10,0"/>
+                            <TextBlock Grid.Column="2" FontWeight="SemiBold">
+                                <Run Text="{Binding NaqdBalance, StringFormat='{}{0:N0}'}"/>
+                                <Run Text=" so'm" FontSize="11" Foreground="{StaticResource Text3Brush}"/>
+                            </TextBlock>
+                        </Grid>
+
+                        <!-- Terminal -->
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="28" Height="28" CornerRadius="6"
+                                    Background="{StaticResource BlueLightBrush}">
+                                <TextBlock Text="💳" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Grid.Column="1" Text="Terminal" VerticalAlignment="Center" Margin="10,0"/>
+                            <TextBlock Grid.Column="2" FontWeight="SemiBold">
+                                <Run Text="{Binding TerminalBalance, StringFormat='{}{0:N0}'}"/>
+                                <Run Text=" so'm" FontSize="11" Foreground="{StaticResource Text3Brush}"/>
+                            </TextBlock>
+                        </Grid>
+
+                        <!-- Click/Payme -->
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="28" Height="28" CornerRadius="6"
+                                    Background="{StaticResource GreenLightBrush}">
+                                <TextBlock Text="📱" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Grid.Column="1" Text="Click / Payme" VerticalAlignment="Center" Margin="10,0"/>
+                            <TextBlock Grid.Column="2" FontWeight="SemiBold">
+                                <Run Text="{Binding ClickBalance, StringFormat='{}{0:N0}'}"/>
+                                <Run Text=" so'm" FontSize="11" Foreground="{StaticResource Text3Brush}"/>
+                            </TextBlock>
+                        </Grid>
+
+                        <Separator Background="{StaticResource BorderBrush}"/>
+                        <Grid Margin="0,10,0,0">
+                            <TextBlock Text="Jami kassa:" FontSize="12"
+                                       Foreground="{StaticResource Text2Brush}"/>
+                            <TextBlock HorizontalAlignment="Right" FontSize="16" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}">
+                                <Run Text="{Binding TotalBalance, StringFormat='{}{0:N0}'}"/>
+                                <Run Text=" so'm"/>
+                            </TextBlock>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Top mahsulotlar -->
+                <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="🏆 Top mahsulotlar (oylik)" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text3Brush}" Margin="0,0,0,10"/>
+
+                        <ItemsControl ItemsSource="{Binding TopProducts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="20"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="70"/>
+                                            <ColumnDefinition Width="60"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Rank}" FontSize="12" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource Text3Brush}"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}"
+                                                   FontSize="13" VerticalAlignment="Center" Margin="6,0"/>
+                                        <Grid Grid.Column="2" Height="5" VerticalAlignment="Center">
+                                            <Border Background="{StaticResource BorderBrush}" CornerRadius="3"/>
+                                            <Border CornerRadius="3" HorizontalAlignment="Left"
+                                                    Background="{StaticResource AccentBrush}">
+                                                <Border.Width>
+                                                    <MultiBinding>
+                                                        <MultiBinding.Converter>
+                                                            <local:BarWidthConverter/>
+                                                        </MultiBinding.Converter>
+                                                        <Binding Path="BarWidth"/>
+                                                        <Binding RelativeSource="{RelativeSource AncestorType=Grid}" Path="ActualWidth"/>
+                                                    </MultiBinding>
+                                                </Border.Width>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Grid.Column="3" HorizontalAlignment="Right"
+                                                   FontSize="12" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource Text2Brush}">
+                                            <Run Text="{Binding Quantity, StringFormat='{}{0:N0}'}"/>
+                                            <Run Text=" ta" Foreground="{StaticResource Text3Brush}"/>
+                                        </TextBlock>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Loading indicator -->
+            <Border Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"
+                    HorizontalAlignment="Center" Padding="16,8" CornerRadius="6"
+                    Background="{StaticResource AccentLightBrush}">
+                <TextBlock Text="Yuklanmoqda..." Foreground="{StaticResource AccentBrush}"/>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

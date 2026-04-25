@@ -1,0 +1,146 @@
+<UserControl x:Class="Nonvoyxona.WPF.Views.ProductionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BgPrimaryBrush}">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="340"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT: Form -->
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="🔥 Yangi akt yaratish" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Mahsulot" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text2Brush}" Margin="0,0,0,4"/>
+                        <ComboBox ItemsSource="{Binding Products}"
+                                  SelectedItem="{Binding SelectedProduct}"
+                                  DisplayMemberPath="Name"
+                                  Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Miqdor (ta)" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text2Brush}" Margin="0,0,0,4"/>
+                        <TextBox Text="{Binding QuantityText, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Smena" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text2Brush}" Margin="0,0,0,6"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                            <RadioButton Content="☀ Kunduz smena" IsChecked="{Binding IsDayShift}"
+                                         GroupName="Shift" Margin="0,0,16,0"/>
+                            <RadioButton Content="🌙 Kechki smena" IsChecked="{Binding IsNightShift}"
+                                         GroupName="Shift"/>
+                        </StackPanel>
+
+                        <Button Style="{StaticResource SecondaryButtonStyle}"
+                                Command="{Binding CalculateRequiredCommand}"
+                                Content="🧮 Xomashyo hisoblash"
+                                Margin="0,0,0,10"/>
+
+                        <!-- Required materials panel -->
+                        <Border Visibility="{Binding HasRequiredMaterials, Converter={StaticResource BoolToVis}}"
+                                Background="{StaticResource BgSurface2Brush}"
+                                CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="Kerakli xomashyolar:" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{StaticResource Text2Brush}" Margin="0,0,0,6"/>
+                                <ItemsControl ItemsSource="{Binding RequiredMaterials}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,3">
+                                                <TextBlock Text="{Binding Key}" FontSize="12"
+                                                           Foreground="{StaticResource Text1Brush}"/>
+                                                <TextBlock HorizontalAlignment="Right" FontSize="12"
+                                                           FontWeight="SemiBold">
+                                                    <Run Text="{Binding Value, StringFormat='{}{0:N3}'}"/>
+                                                </TextBlock>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Status -->
+                        <Border Visibility="{Binding HasStatusMessage, Converter={StaticResource BoolToVis}}"
+                                CornerRadius="6" Padding="10,6" Margin="0,0,0,10">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="{StaticResource GreenLightBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsStatusError}" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource RedLightBrush}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <TextBlock Text="{Binding StatusMessage}" FontSize="12" TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                        <Setter Property="Foreground" Value="{StaticResource GreenBrush}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsStatusError}" Value="True">
+                                                <Setter Property="Foreground" Value="{StaticResource RedBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Border>
+
+                        <Button Style="{StaticResource PrimaryButtonStyle}"
+                                Command="{Binding CreateActCommand}"
+                                Content="✅ Akt yaratish"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- RIGHT: Today acts -->
+            <StackPanel Grid.Column="2">
+                <Grid Margin="0,0,0,12">
+                    <TextBlock Text="Bugungi aktlar" FontSize="16" FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                        <Border Background="{StaticResource AccentLightBrush}" CornerRadius="6"
+                                Padding="12,5" Margin="0,0,8,0">
+                            <TextBlock Foreground="{StaticResource AccentBrush}" FontSize="12">
+                                <Run Text="Jami: "/>
+                                <Run Text="{Binding TotalProducedToday, StringFormat='{}{0:N0}'}" FontWeight="SemiBold"/>
+                                <Run Text=" ta"/>
+                            </TextBlock>
+                        </Border>
+                        <Button Style="{StaticResource SecondaryButtonStyle}"
+                                Command="{Binding RefreshCommand}" Content="↻" Padding="10,6"/>
+                    </StackPanel>
+                </Grid>
+
+                <Border Style="{StaticResource CardStyle}" Padding="0">
+                    <DataGrid ItemsSource="{Binding TodayActs}" IsReadOnly="True" MinHeight="200">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Mahsulot"  Binding="{Binding Product.Name}" Width="*"/>
+                            <DataGridTextColumn Header="Miqdor"    Binding="{Binding Quantity, StringFormat='{}{0:N0} ta'}" Width="90"/>
+                            <DataGridTextColumn Header="Smena"     Binding="{Binding Shift}" Width="100"/>
+                            <DataGridTextColumn Header="Holat"     Binding="{Binding Status}" Width="110"/>
+                            <DataGridTextColumn Header="Vaqt"      Binding="{Binding CreatedAt, StringFormat='HH:mm'}" Width="70"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+
+                <Border Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"
+                        HorizontalAlignment="Center" Margin="0,12,0,0"
+                        Background="{StaticResource AccentLightBrush}" CornerRadius="6" Padding="16,8">
+                    <TextBlock Text="Yuklanmoqda..." Foreground="{StaticResource AccentBrush}"/>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

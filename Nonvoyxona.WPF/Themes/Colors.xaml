@@ -1,0 +1,52 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Primary brand colors -->
+    <Color x:Key="AccentColor">#C8773A</Color>
+    <Color x:Key="AccentDarkColor">#A05A28</Color>
+    <Color x:Key="AccentLightColor">#FDF3EB</Color>
+    <Color x:Key="GreenColor">#2D6A4F</Color>
+    <Color x:Key="GreenLightColor">#EAF4EC</Color>
+    <Color x:Key="RedColor">#A32D2D</Color>
+    <Color x:Key="RedLightColor">#FCECEA</Color>
+    <Color x:Key="BlueColor">#1D4E8F</Color>
+    <Color x:Key="BlueLightColor">#E8F0FA</Color>
+
+    <!-- Layout colors -->
+    <Color x:Key="BgPrimaryColor">#F5F4F0</Color>
+    <Color x:Key="BgSurfaceColor">#FFFFFF</Color>
+    <Color x:Key="BgSurface2Color">#F0EFE9</Color>
+    <Color x:Key="SidebarColor">#FFFFFF</Color>
+    <Color x:Key="TopbarColor">#FFFFFF</Color>
+
+    <!-- Text colors -->
+    <Color x:Key="Text1Color">#1A1916</Color>
+    <Color x:Key="Text2Color">#6B6A64</Color>
+    <Color x:Key="Text3Color">#9B9A94</Color>
+
+    <!-- Border -->
+    <Color x:Key="BorderColor">#E5E4DE</Color>
+
+    <!-- Brushes -->
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="AccentDarkBrush" Color="{StaticResource AccentDarkColor}"/>
+    <SolidColorBrush x:Key="AccentLightBrush" Color="{StaticResource AccentLightColor}"/>
+    <SolidColorBrush x:Key="GreenBrush" Color="{StaticResource GreenColor}"/>
+    <SolidColorBrush x:Key="GreenLightBrush" Color="{StaticResource GreenLightColor}"/>
+    <SolidColorBrush x:Key="RedBrush" Color="{StaticResource RedColor}"/>
+    <SolidColorBrush x:Key="RedLightBrush" Color="{StaticResource RedLightColor}"/>
+    <SolidColorBrush x:Key="BlueBrush" Color="{StaticResource BlueColor}"/>
+    <SolidColorBrush x:Key="BlueLightBrush" Color="{StaticResource BlueLightColor}"/>
+
+    <SolidColorBrush x:Key="BgPrimaryBrush" Color="{StaticResource BgPrimaryColor}"/>
+    <SolidColorBrush x:Key="BgSurfaceBrush" Color="{StaticResource BgSurfaceColor}"/>
+    <SolidColorBrush x:Key="BgSurface2Brush" Color="{StaticResource BgSurface2Color}"/>
+    <SolidColorBrush x:Key="SidebarBrush" Color="{StaticResource SidebarColor}"/>
+    <SolidColorBrush x:Key="TopbarBrush" Color="{StaticResource TopbarColor}"/>
+
+    <SolidColorBrush x:Key="Text1Brush" Color="{StaticResource Text1Color}"/>
+    <SolidColorBrush x:Key="Text2Brush" Color="{StaticResource Text2Color}"/>
+    <SolidColorBrush x:Key="Text3Brush" Color="{StaticResource Text3Color}"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+
+</ResourceDictionary>

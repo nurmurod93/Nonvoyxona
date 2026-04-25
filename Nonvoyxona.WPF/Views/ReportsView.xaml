@@ -1,0 +1,186 @@
+<UserControl x:Class="Nonvoyxona.WPF.Views.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Nonvoyxona.WPF.Views"
+             Background="{StaticResource BgPrimaryBrush}">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <local:AccentBarColorConverter x:Key="BarColorConv"/>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+
+            <!-- Header + selector -->
+            <Grid Margin="0,0,0,16">
+                <TextBlock Text="📈 Hisobotlar" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                    <TextBlock Text="Oy:" VerticalAlignment="Center" Margin="0,0,6,0"
+                               Foreground="{StaticResource Text2Brush}"/>
+                    <ComboBox ItemsSource="{Binding MonthItems}" SelectedItem="{Binding SelectedMonthItem}"
+                              DisplayMemberPath="Name" Width="100" Margin="0,0,10,0"/>
+                    <TextBlock Text="Yil:" VerticalAlignment="Center" Margin="0,0,6,0"
+                               Foreground="{StaticResource Text2Brush}"/>
+                    <ComboBox ItemsSource="{Binding AvailableYears}" SelectedItem="{Binding SelectedYear}"
+                              Width="80" Margin="0,0,10,0"/>
+                    <Button Style="{StaticResource PrimaryButtonStyle}"
+                            Command="{Binding LoadReportCommand}" Content="📊 Ko'rish" Padding="14,7"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Summary cards -->
+            <UniformGrid Columns="4" Margin="0,0,0,16">
+                <Border Style="{StaticResource MetricCardStyle}" Margin="0,0,6,0">
+                    <StackPanel>
+                        <TextBlock Text="Oylik tushum" FontSize="11" Foreground="{StaticResource Text2Brush}" Margin="0,0,0,4"/>
+                        <TextBlock FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBrush}">
+                            <Run Text="{Binding TotalRevenue, StringFormat='{}{0:N0}'}"/>
+                        </TextBlock>
+                        <TextBlock Text="so'm" FontSize="11" Foreground="{StaticResource Text3Brush}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource MetricCardStyle}" Margin="3,0">
+                    <StackPanel>
+                        <TextBlock Text="Ishlab chiqarildi" FontSize="11" Foreground="{StaticResource Text2Brush}" Margin="0,0,0,4"/>
+                        <TextBlock FontSize="20" FontWeight="Bold">
+                            <Run Text="{Binding TotalProduced, StringFormat='{}{0:N0}'}"/>
+                        </TextBlock>
+                        <TextBlock Text="ta" FontSize="11" Foreground="{StaticResource Text3Brush}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource MetricCardStyle}" Margin="3,0">
+                    <StackPanel>
+                        <TextBlock Text="Sotildi" FontSize="11" Foreground="{StaticResource Text2Brush}" Margin="0,0,0,4"/>
+                        <TextBlock FontSize="20" FontWeight="Bold">
+                            <Run Text="{Binding TotalSold, StringFormat='{}{0:N0}'}"/>
+                        </TextBlock>
+                        <TextBlock Text="ta" FontSize="11" Foreground="{StaticResource Text3Brush}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource MetricCardStyle}" Margin="6,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Buyurtmalar" FontSize="11" Foreground="{StaticResource Text2Brush}" Margin="0,0,0,4"/>
+                        <TextBlock FontSize="20" FontWeight="Bold">
+                            <Run Text="{Binding OrderCount, StringFormat='{}{0:N0}'}"/>
+                        </TextBlock>
+                        <TextBlock Text="ta" FontSize="11" Foreground="{StaticResource Text3Brush}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Monthly bar chart + Top products -->
+            <Grid Margin="0,0,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="280"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Bar chart -->
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Oylik tushum grafigi" FontSize="13" FontWeight="SemiBold"
+                                   Margin="0,0,0,16"/>
+
+                        <ItemsControl ItemsSource="{Binding MonthlyChart}" Height="140">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="2,0" VerticalAlignment="Bottom">
+                                        <Grid Height="110">
+                                            <!-- Bar -->
+                                            <Border Height="{Binding BarHeight}" MinHeight="3"
+                                                    CornerRadius="3,3,0,0" VerticalAlignment="Bottom"
+                                                    Background="{Binding IsCurrentMonth, Converter={StaticResource BarColorConv}}"/>
+                                        </Grid>
+                                        <TextBlock Text="{Binding MonthName}" TextAlignment="Center"
+                                                   FontSize="9" Foreground="{StaticResource Text3Brush}"
+                                                   Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Top products -->
+                <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="🏆 Top mahsulotlar" FontSize="13" FontWeight="SemiBold"
+                                   Margin="0,0,0,12"/>
+
+                        <ItemsControl ItemsSource="{Binding TopProducts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="22"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="80"/>
+                                            <ColumnDefinition Width="55"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Rank}" FontSize="12"
+                                                   FontWeight="SemiBold" Foreground="{StaticResource Text3Brush}"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="12"
+                                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                        <Grid Grid.Column="2" Height="5" VerticalAlignment="Center" Margin="6,0">
+                                            <Border Background="{StaticResource BorderBrush}" CornerRadius="3"/>
+                                            <Border CornerRadius="3" HorizontalAlignment="Left"
+                                                    Background="{StaticResource AccentBrush}">
+                                                <Border.Width>
+                                                    <MultiBinding>
+                                                        <MultiBinding.Converter>
+                                                            <local:BarWidthConverter/>
+                                                        </MultiBinding.Converter>
+                                                        <Binding Path="BarWidth"/>
+                                                        <Binding RelativeSource="{RelativeSource AncestorType=Grid}" Path="ActualWidth"/>
+                                                    </MultiBinding>
+                                                </Border.Width>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Grid.Column="3" HorizontalAlignment="Right"
+                                                   FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource Text2Brush}">
+                                            <Run Text="{Binding Quantity, StringFormat='{}{0:N0}'}"/>
+                                            <Run Text=" ta" Foreground="{StaticResource Text3Brush}"/>
+                                        </TextBlock>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Text="(Bu oy ma'lumot yo'q)" FontSize="12"
+                                   Foreground="{StaticResource Text3Brush}" TextAlignment="Center"
+                                   Margin="0,10,0,0">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding TopProducts.Count}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"
+                    HorizontalAlignment="Center" Margin="0,12,0,0"
+                    Background="{StaticResource AccentLightBrush}" CornerRadius="6" Padding="16,8">
+                <TextBlock Text="Yuklanmoqda..." Foreground="{StaticResource AccentBrush}"/>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
